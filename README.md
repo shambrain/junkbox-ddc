@@ -59,4 +59,4 @@ These are research leads, not proof that this Wansa set uses MStar or that any d
 - **Not confirmed for this unit:** 35019017 PCB revision, MSD6369 exact part, panel, N506/N103 population, W25Q16/W25X10/eMMC devices, memory roles and firmware compatibility.
 - **Not accepted:** the claim that `GW14-0299` is a Guowei BOM/date code; blind no-button USB auto-update; active-HDMI MStar ISP probing.
 
-See [the full model-specific evidence audit](docs/WANSA-WLE42E88563DS-CASE.md). No firmware has been read or flashed.
+See [the full model-specific evidence audit](docs/WANSA-WLE42E88563DS-CASE.md), [the automated evidence-engine directive](docs/AUTOMATED-EVIDENCE-ENGINE-DIRECTIVE.md), and the [Stage A OpenCode implementation directive](docs/OPENCODE-STAGE-A-IMPLEMENTATION-DIRECTIVE.md). No firmware has been read or flashed.
