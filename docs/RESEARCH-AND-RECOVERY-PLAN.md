@@ -134,3 +134,46 @@ Any missing mandatory field means “unverified — do not flash”.
 - No fabricated MStar detection or firmware-read claims.
 - Build and tests pass on the supported Windows/Visual Studio configuration.
 - Hardware verification is reported separately from mocked tests.
+
+
+## 9. Exact Wansa identity and 35019017 cross-model evidence update
+
+Owner-observed identity:
+- Rear label: **Wansa WLE42E88563DS**.
+- Secondary sticker: **M/R: GW14-0299**. Meaning unknown; do not identify it as a BOM/lot/date code without factory documentation.
+- Serial/barcode-like information is private and must not be copied into public documentation.
+
+Retail evidence:
+- *Al-Jarida* / X-cite listing from 11 June 2015 lists WLE42E88563DS, product 133236, 42-inch Smart/3D, Android 4.2, Full HD, four HDMI and two USB, 129.9 KD:
+  https://www.aljarida.com/uploads/imported_images/pdfs/1464374905817674700/1464378936000/file.pdf#page=15
+- X-cite separately lists WLE42D8856S, SKU 130071, with similar advertised class/specifications:
+  https://www.xcite.com/wansa-42-inch-3d-smart-led-tv-wle42d8856s/p
+- Similar retail specifications do **not** prove the two model strings are regional aliases or internally identical.
+
+Cross-model board-family evidence:
+- Software-Zone's WLE42D8856S entry reports **35019017 REV-01**, Full HD, 1 GB RAM / 4 GB ROM wording and a USB update method that holds remote Volume+:
+  https://software-zon.com/download/wansa-wle42d8856s-firmware/
+- Kazmi Elecom's *35019017 entry describes a DNS 42AK9000 board family with MStar MSD6369 and a USB-update image named MstarUpgrade.bin:
+  https://www.kazmielecom.tech/35019017-firmware/
+- KenotronTV's DNS 42AK9000 / 35019017 / KDL42XS716ANT entry lists W25Q16DV SPI, THGBM5G5A1JBAIR eMMC and KPL-420B1LED6K:
+  https://kenotrontv.ru/files/file/8423-dns-42ak9000-35019017-kdl42xs716ant/
+- Tel-SPB's DEXP 42A8200 N103 dump record lists board 35019017 N103, MSD6369IV, 8051 architecture and W25X10:
+  https://tel-spb.ru/dumps/brands/dexp-n103.rar
+- Tecnicenter's DEXP 49A8200 record lists 35019017, N506 W25Q16V and N103 W25X10:
+  https://www.tecnicenter.org/dexp/dexp-49a8200-main-35019017-dump-bin-bios-eeprom-firmware-flash-spi/
+
+Assessment:
+- **35019017 / KDL42XS716ANT / MSD6369 family is the leading cross-model hypothesis.**
+- Exact board, revision, SoC suffix, panel, N506/N103 population, eMMC, chip roles and firmware compatibility are **not confirmed** for WLE42E88563DS.
+- Keep W25Q16, W25X10 and THGBM5G5A1JBAIR as separate source observations, not one assumed Wansa bill of materials.
+- Keep LA.MV9.P / TSUMV59XU / 25Q32 as a separate alternative lead; do not mix its firmware or chip claims into the 35019017 cluster.
+- Do not assign functions such as Mboot/EDID/LVDS/IR to N506 or PMU to N103 without schematic/datasheet/board-specific proof.
+
+Recovery-claim corrections:
+- No reviewed reference establishes USB Port 1 cold-boot auto-update without buttons or the claimed standby-LED blink semantics. The WLE42D8856S listing specifies holding Volume+; the user's controls are currently inoperative. Do not treat blind USB update as a supported recovery.
+- An address ACK at 0x49 is not proof of MStar ISP or SPI access.
+- flashrom `mstarddc_spi` requires standby, VGA-only, inactive VGA output, and the display not being used as a monitor. Never run it against the current active HDMI path.
+- The proposed `cu / setenv upgrade_mode usb` command sequence is unverified and prohibited.
+
+Full source-by-source audit: `docs/WANSA-WLE42E88563DS-CASE.md`.
+Implementation requirements for a provenance-aware app: `docs/AUTOMATED-EVIDENCE-ENGINE-DIRECTIVE.md`.
