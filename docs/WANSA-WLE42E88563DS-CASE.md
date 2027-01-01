@@ -137,7 +137,7 @@ It describes model-specific backup dumps, some obtained with a programmer, and w
 
 ### 8.5 Wildcard URL
 
-**https://software-zon.com/wp-content/*** is a wildcard, not a concrete file URL. It does not identify a specific archive or prove the contents of the 189 MB firmware entry. No file bytes have been downloaded or audited.
+The URL pattern https://software-zon.com/wp-content/* is a wildcard, not a concrete file URL. It does not identify a specific archive or prove the contents of the 189 MB firmware entry. No file bytes have been downloaded or audited.
 
 ## 9. Current model/board hypothesis ledger
 
