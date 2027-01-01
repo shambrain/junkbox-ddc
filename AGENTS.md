@@ -31,7 +31,7 @@ Build a real, evidence-driven WinUI 3 (.NET 8) diagnostic application for identi
 - Never say firmware was read unless a valid full image was returned and independently verified by length, repeated read/hash comparison and chip/board evidence.
 
 ## Workflow
-1. Research primary documentation and real repair-community evidence; cite URLs and distinguish facts from anecdotes.
+1. Read `docs/AUTOMATED-EVIDENCE-ENGINE-DIRECTIVE.md` and `docs/WANSA-WLE42E88563DS-CASE.md`; research primary documentation and real repair-community evidence; cite URLs and distinguish exact-model facts from cross-model leads and anecdotes.
 2. Inspect repository state and propose a staged plan.
 3. Implement one safe vertical slice at a time.
 4. Run tests/build; inspect diffs; record limitations.
