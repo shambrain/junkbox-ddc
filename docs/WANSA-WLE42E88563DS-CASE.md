@@ -152,3 +152,98 @@ The URL pattern https://software-zon.com/wp-content/* is a wildcard, not a concr
 The decisive evidence remains a clear, directly observed photograph of the actual Wansa mainboard showing the PCB number/revision and SoC/flash markings. Until that evidence exists, the app may display these as ranked research leads but must not label a board or firmware as a match.
 
 The next useful identifier is the actual mainboard PCB marking, not another guess based on brand, screen size or similar model name.
+
+
+## 10. Audit of the expanded owner-supplied cross-reference dossier
+
+This section separates primary listing facts, repair-database reports, engineering interpretation and unverified claims. A source describing a different product that shares a chassis number is not proof of the Wansa unit's internal population.
+
+### 10.1 Model relationship: WLE42E88563DS versus WLE42D8856S
+
+**Directly verified:**
+- The 11 June 2015 *Al-Jarida* X-cite advertisement lists **WLE42E88563DS**, product 133236, as a 42-inch Wansa Smart/3D TV with Android 4.2, Full HD, four HDMI and two USB; advertised cash price 129.9 KD.
+  - https://www.aljarida.com/uploads/imported_images/pdfs/1464374905817674700/1464378936000/file.pdf#page=15
+- X-cite's product page separately lists **WLE42D8856S**, SKU 130071, as a 42-inch 3D Smart LED TV with Full HD, Android and built-in Wi-Fi.
+  - https://www.xcite.com/wansa-42-inch-3d-smart-led-tv-wle42d8856s/p
+
+**Not established by these records:** that the two model numbers are regional aliases, use identical firmware, share the same mainboard revision, panel, tuner, flash population, remote protocol or bootloader. Similar retailer-facing specifications do not prove internal identity. The supplied Facebook X-cite post could not be retrieved independently in this research.
+
+Classification: **same retail family/specification class is plausible; regional-variant equivalence is unverified**.
+
+### 10.2 Evidence for board family 35019017 and MSD6369
+
+**Directly listed for Wansa WLE42D8856S:** Software-Zone lists model WLE42D8856S and mainboard **35019017 REV-01**, with the page's wording “GB REM 4GB ROM”, Full HD, and a USB-update procedure requiring the remote's Volume Positive button to be held for 30 seconds while operating the main switch.
+- https://software-zon.com/download/wansa-wle42d8856s-firmware/
+
+**Board-family level, for DNS 42AK9000:** Kazmi Elecom describes *35019017 as a Smart FHD Android board with MStar MSD6369, four HDMI, three USB, built-in Wi-Fi, and identifies the product as DNS 42AK9000. It lists the USB image name MstarUpgrade.bin.
+- https://www.kazmielecom.tech/35019017-firmware/
+
+**Board-family level, for DNS 42AK9000:** KenotronTV lists MAIN 35019017 / KDL42XS716ANT, SPI W25Q16DV, eMMC THGBM5G5A1JBAIR and panel KPL-420B1LED6K.
+- https://kenotrontv.ru/files/file/8423-dns-42ak9000-35019017-kdl42xs716ant/
+
+**Board-family level, for DEXP 42A8200:** Tel-SPB's DEXP 42A8200 dump listing identifies 35019017 N103, SoC MSD6369IV, architecture 8051, panel 420B1LED6K-FHD and a 1-Mbit W25X10 device. It explicitly says this archive is a programmer-written SPI dump, not a USB-update file.
+- https://tel-spb.ru/dumps/brands/dexp-n103.rar
+
+**Board-family level, for DEXP 49A8200:** Tecnicenter reports chassis 35019017, panel KPL+490B1LED2K and flash positions N506 W25Q16V, N103 W25X10 and N510 (the post does not identify the N510 part).
+- https://www.tecnicenter.org/dexp/dexp-49a8200-main-35019017-dump-bin-bios-eeprom-firmware-flash-spi/
+
+Together these are meaningful evidence that 35019017-family sets can use an MSD6369-series SoC and multiple memory devices, with panel- and model-specific variations. They do not prove that the Wansa WLE42E88563DS contains the same board revision or exact chip population. The labels W25Q16DV and W25Q16V are reproduced as each source spells them; do not silently normalize them as a confirmed exact part without a package marking or datasheet match.
+
+### 10.3 Three-memory architecture and chip responsibilities
+
+The reference set supports the following **cross-model observations**:
+- N506 W25Q16V and N103 W25X10 are both listed on one DEXP 49A8200 / 35019017 reference.
+- A 35019017 / KDL42XS716ANT DNS 42AK9000 record lists W25Q16DV SPI and THGBM5G5A1JBAIR eMMC.
+- A separate DEXP 42A8200 / 35019017 N103 dump lists W25X10 and MSD6369IV.
+
+This is consistent with a family in which multiple non-volatile devices may exist. It does **not** yet establish one exact three-device bill of materials for the Wansa, nor prove the claimed functions of each device.
+
+No source reviewed here establishes that:
+- N506 specifically contains Mboot plus HDMI hot-plug logic, EDID handling, LVDS mapping and IR key decoding;
+- N103 is specifically the standby/PMU firmware in the Wansa;
+- the eMMC stores the exact Android 4.2 build advertised in 2015;
+- user Vivid/contrast settings or NVRAM are held in W25Q16DV;
+- the board schematic routes the remote and keypad through a particular 3.3 V rail.
+
+These remain **unverified functional interpretations**, not facts to encode in app diagnostics.
+
+### 10.4 GW14-0299 interpretation
+
+The claim that `M/R: GW14-0299` encodes a 2014 Konka/Guowei export BOM or production lot has not been supported by a factory document, label glossary, or independently corroborated manufacturing record. Keep the code as raw label text with unknown meaning. Do not label it a BOM, date, chassis or board number.
+
+### 10.5 USB auto-boot recovery claim
+
+The claim that *35019017 will always or commonly inspect USB Port 1 and start upgrading without any button sequence has not been established by the cited source.
+
+The model-specific WLE42D8856S Software-Zone page explicitly instructs the user to hold the remote's Volume Positive button for 30 seconds during power-on. Kazmi Elecom's *35019017 page identifies a USB-update image and gives a generic instruction to copy/extract files to USB; the page does not document a no-button cold-boot auto-upgrade mode, a USB-port number, or LED blink semantics.
+
+Therefore, do not test the proposed blind USB recovery on the owner's Wansa. It may be ignored, may alter firmware, may begin an incompatible upgrade, or may leave the TV unbootable. The known working HDMI state is valuable and should not be risked on an unverified mechanism.
+
+### 10.6 MStar DDC ISP claim: active HDMI is not cleared for use
+
+flashrom documentation confirms a real MStar ISP-over-DDC programmer and says the ISP address is usually 0x49. However, the same documentation states that the display **must be in standby**, connected to the programming computer **only by VGA**, with an inactive VGA output, and **must not be used as a display** during the procedure. It also describes DDC in terms of VGA/DVI, not a generic active HDMI live-read guarantee.
+
+Primary references:
+- https://manpages.debian.org/experimental/flashrom/flashrom.8.en.html
+- https://chromium.googlesource.com/chromiumos/third_party/flashrom/+/730543d69efa81c8a18c4debbb9ca9c9a9c51137/doc/classic_cli_manpage.rst
+
+A generic I²C address scan or an ACK at 0x49 does not prove the MStar ISP protocol is active, that the device is the intended SoC, that a full flash read will succeed, or that it is safe to operate while the TV is the active HDMI monitor. Do not run `i2cdetect`, `flashrom mstarddc_spi`, arbitrary I²C transactions, or ISP-entry sequences against this working active-HDMI connection.
+
+The proposed `cu / setenv upgrade_mode usb` UART/I²C command sequence was not found in the cited sources and is not accepted as a verified command for this model or board. No such command should be sent.
+
+### 10.7 Fault diagnosis: HDMI video does not prove Mboot or IR path health
+
+Continued HDMI hot-plug detection and picture output prove that some portions of the HDMI/video path remain operational. They do not, by themselves, prove:
+- that Mboot is intact or executing normally;
+- that the IR receiver and key scan circuitry have power;
+- that NVRAM is corrupt;
+- that the remote decoder lives in N506;
+- that a particular 3.3 V standby rail is present or absent.
+
+Possible IR receiver, key matrix, cable/header, standby supply, controller/SoC or firmware faults must remain hypotheses until there are safe observations or measurements. Do not attribute the reported loss of remote and key operation to a firmware partition solely from HDMI operation.
+
+### 10.8 JunkBox DDC policy after this audit
+
+The app may show **35019017 / MSD6369 / W25Q16 / W25X10 / eMMC** as a high-value *cross-model research cluster*, with provenance attached to each assertion. It must not auto-promote the cluster to “confirmed hardware” for WLE42E88563DS.
+
+Keep the current passive HDMI inventory and online evidence research. Do not add a blind USB recovery button, automatic USB update detection claim, active-HDMI I²C scan, ISP entry, or firmware write workflow. Exact-board evidence and a recovery plan remain required before an update is even considered.
