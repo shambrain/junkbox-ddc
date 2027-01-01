@@ -1,6 +1,6 @@
 # OpenCode execution directive — JunkBox DDC Stage A
 
-Execute this directive in the existing `shambrain/junkbox-ddc` working tree. Read `AGENTS.md`, `docs/RESEARCH-AND-RECOVERY-PLAN.md`, `docs/OMO-SLIM-AND-SUPERPOWERS.md`, and the project-local OMO agents/skill first. Preserve all existing history and user data.
+Execute this directive in the existing `shambrain/junkbox-ddc` working tree. Read `AGENTS.md`, `docs/RESEARCH-AND-RECOVERY-PLAN.md`, `docs/WANSA-WLE42E88563DS-CASE.md`, `docs/AUTOMATED-EVIDENCE-ENGINE-DIRECTIVE.md`, `docs/OMO-SLIM-AND-SUPERPOWERS.md`, and the project-local OMO agents/skill first. Preserve all existing history and user data.
 
 ## Objective
 
@@ -86,3 +86,20 @@ Handle multiple monitors, no monitor, hot-unplug during scan, monitor reconnect,
 ## Definition of done
 
 The app builds and opens; Safe scan returns real Windows display/EDID information on supported hardware; EDID decoding is tested; report export works; hot-plug and error paths are handled; tests pass; and passive scanning demonstrably sends no TV commands or writes. If any criterion cannot be met, report the exact blocker and do not simulate success.
+
+
+## Current Wansa evidence integration
+
+The app must ship with the current case ledger, sourced from `docs/WANSA-WLE42E88563DS-CASE.md`, but it must not present cross-model hypotheses as detected hardware.
+
+The case UI must visibly distinguish:
+- **Owner observed:** WLE42E88563DS rear-label model; M/R: GW14-0299 raw text with unknown meaning.
+- **Exact-model retail evidence:** WLE42E88563DS 2015 X-cite/Al-Jarida listing.
+- **Related-model retail evidence:** WLE42D8856S and its separately listed 35019017 REV-01 firmware lead.
+- **Cross-model repair evidence:** 35019017/KDL42XS716ANT/MSD6369 and the separate W25Q16, W25X10, eMMC and panel references from DNS/DEXP entries.
+- **Unverified:** regional variant equivalence, exact Wansa motherboard/revision, SoC suffix, actual panel, chip population and memory roles.
+- **Rejected for this active-HDMI case:** no-button USB update assumption and MStar ISP/0x49 traffic over the active HDMI connection.
+
+Implement a local evidence ledger using the domain model in `docs/AUTOMATED-EVIDENCE-ENGINE-DIRECTIVE.md`. The UI must let users inspect source and subject model, and it must never label a candidate board/firmware as detected or compatible merely because the retail models have similar specifications.
+
+Stage A must remain usable without internet access. Do not turn initial Safe Scan into a web scraper or delay the passive EDID implementation for network research. Network research/import is a separately bounded module and must not perform hardware I/O.
